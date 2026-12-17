@@ -131,12 +131,6 @@ dependencies = [
 
 [[package]]
 name = "arrayvec"
-version = "0.5.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "23b62fc65de8e4e7f52534fb52b0f3ed04746ae267519eef2a83941e8085068b"
-
-[[package]]
-name = "arrayvec"
 version = "0.7.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f02882884d3e1bc524fb12c79f107f6ad0e1cfd498c536ffb494301740995dfe"
@@ -821,7 +815,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "39cab71617ae0d63f51a36d69f866391735b51691dbda63cf6f96d042b63efeb"
 dependencies = [
  "libc",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2121,7 +2115,7 @@ dependencies = [
 name = "helix-tui"
 version = "25.7.1"
 dependencies = [
- "arrayvec 0.7.7",
+ "arrayvec",
  "bitflags 2.13.0",
  "cassowary",
  "crossterm 0.28.1",
@@ -2929,17 +2923,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "pretty"
-version = "0.12.5"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0d22152487193190344590e4f30e219cf3fe140d9e7a3fdb683d82aa2c5f4156"
-dependencies = [
- "arrayvec 0.5.2",
- "typed-arena",
- "unicode-width 0.2.2",
-]
-
-[[package]]
 name = "proc-macro-error-attr2"
 version = "2.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3314,7 +3297,7 @@ dependencies = [
  "errno",
  "libc",
  "linux-raw-sys 0.12.1",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -3621,6 +3604,12 @@ dependencies = [
 ]
 
 [[package]]
+name = "spin"
+version = "0.9.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3763264f6b73151db08c50ff20d7d8a0b8796e021cdea7ceedad07b80155fa0e"
+
+[[package]]
 name = "stable_deref_trait"
 version = "1.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3635,7 +3624,7 @@ checksum = "a2eb9349b6444b326872e140eb1cf5e7c522154d69e7a0ffb0fb81c06b37543f"
 [[package]]
 name = "steel-core"
 version = "0.8.3"
-source = "git+https://github.com/mattwparas/steel.git#24cd21598c091fb88bc10a6375a1ded25e677c37"
+source = "git+https://github.com/mattwparas/steel.git#b4c8eb61d75926527ef56a15d61ef09cc7a1bbc2"
 dependencies = [
  "abi_stable",
  "anyhow",
@@ -3694,7 +3683,7 @@ dependencies = [
 [[package]]
 name = "steel-derive"
 version = "0.8.3"
-source = "git+https://github.com/mattwparas/steel.git#24cd21598c091fb88bc10a6375a1ded25e677c37"
+source = "git+https://github.com/mattwparas/steel.git#b4c8eb61d75926527ef56a15d61ef09cc7a1bbc2"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -3704,7 +3693,7 @@ dependencies = [
 [[package]]
 name = "steel-doc"
 version = "0.8.3"
-source = "git+https://github.com/mattwparas/steel.git#24cd21598c091fb88bc10a6375a1ded25e677c37"
+source = "git+https://github.com/mattwparas/steel.git#b4c8eb61d75926527ef56a15d61ef09cc7a1bbc2"
 dependencies = [
  "steel-core",
 ]
@@ -3712,7 +3701,7 @@ dependencies = [
 [[package]]
 name = "steel-gen"
 version = "0.8.3"
-source = "git+https://github.com/mattwparas/steel.git#24cd21598c091fb88bc10a6375a1ded25e677c37"
+source = "git+https://github.com/mattwparas/steel.git#b4c8eb61d75926527ef56a15d61ef09cc7a1bbc2"
 dependencies = [
  "codegen",
  "serde",
@@ -3736,10 +3725,11 @@ dependencies = [
 [[package]]
 name = "steel-parser"
 version = "0.8.3"
-source = "git+https://github.com/mattwparas/steel.git#24cd21598c091fb88bc10a6375a1ded25e677c37"
+source = "git+https://github.com/mattwparas/steel.git#b4c8eb61d75926527ef56a15d61ef09cc7a1bbc2"
 dependencies = [
  "compact_str",
  "dashmap",
+ "hashbrown 0.17.1",
  "lasso",
  "log",
  "num-bigint",
@@ -3747,17 +3737,18 @@ dependencies = [
  "num-traits",
  "once_cell",
  "ordered-float",
- "pretty",
  "rustc-hash",
  "serde",
  "smallvec",
+ "spin",
  "thin-vec",
+ "unicode-width 0.2.2",
 ]
 
 [[package]]
 name = "steel-quickscope"
 version = "0.3.3"
-source = "git+https://github.com/mattwparas/steel.git#24cd21598c091fb88bc10a6375a1ded25e677c37"
+source = "git+https://github.com/mattwparas/steel.git#b4c8eb61d75926527ef56a15d61ef09cc7a1bbc2"
 dependencies = [
  "indexmap 2.14.0",
  "rustc-hash",
@@ -3767,7 +3758,7 @@ dependencies = [
 [[package]]
 name = "steel-rc"
 version = "0.8.3"
-source = "git+https://github.com/mattwparas/steel.git#24cd21598c091fb88bc10a6375a1ded25e677c37"
+source = "git+https://github.com/mattwparas/steel.git#b4c8eb61d75926527ef56a15d61ef09cc7a1bbc2"
 dependencies = [
  "dashmap",
  "parking_lot",
@@ -3835,7 +3826,7 @@ dependencies = [
  "getrandom 0.4.3",
  "once_cell",
  "rustix 1.1.4",
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -4118,7 +4109,7 @@ version = "3.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7c8a2469e56e6e5095c82ccd3afb98dad95f7af7929aab6d8ba8d6e0f73657da"
 dependencies = [
- "arrayvec 0.7.7",
+ "arrayvec",
 ]
 
 [[package]]
@@ -4317,7 +4308,7 @@ version = "0.1.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22"
 dependencies = [
- "windows-sys 0.59.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
